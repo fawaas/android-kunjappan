@@ -1,0 +1,282 @@
+import makeWASocket, {
+  Browsers,
+  DisconnectReason,
+  useMultiFileAuthState as loadMultiFileAuthState,
+  fetchLatestWaWebVersion,
+} from "@whiskeysockets/baileys";
+
+import QRCode from "qrcode";
+import pino from "pino";
+import path from "node:path";
+import { mkdir } from "node:fs/promises";
+
+import pool from "./db.js";
+
+import { saveSocket, getSocket, removeSocket } from "./sessionManager.js";
+
+import { attachBotHandler } from "./botBridge.js";
+
+const authRoot = path.resolve("server", "fullpp_accounts");
+
+const connectionStates = new Map();
+const connectionRuns = new Map();
+const restartAttempts = new Map();
+
+export function getAccountState(accountId) {
+  return (
+    connectionStates.get(accountId) ?? {
+      status: "disconnected",
+      qr: null,
+    }
+  );
+}
+
+async function updateAccountStatus(accountId, status) {
+  await pool.query(
+    `UPDATE whatsapp_accounts
+     SET status = $1
+     WHERE id = $2`,
+    [status, accountId],
+  );
+}
+
+export async function startWhatsAppAccount(accountId) {
+  if (getSocket(accountId)) {
+    return {
+      success: true,
+      message: "Account already has an active socket.",
+    };
+  }
+
+  if (getAccountState(accountId).status === "connecting") {
+    return {
+      success: true,
+      message: "Connection is already starting.",
+    };
+  }
+
+  const runId = Symbol(accountId);
+  connectionRuns.set(accountId, runId);
+
+  connectionStates.set(accountId, {
+    status: "connecting",
+    qr: null,
+  });
+
+  await updateAccountStatus(accountId, "connecting");
+
+  try {
+    const authPath = path.join(authRoot, accountId);
+
+    await mkdir(authPath, { recursive: true });
+
+    const { state, saveCreds } = await loadMultiFileAuthState(authPath);
+
+    let waVersion;
+
+    try {
+      const latest = await fetchLatestWaWebVersion();
+      waVersion = latest.version;
+
+      console.log("WhatsApp Web version:", waVersion.join("."));
+    } catch (error) {
+      console.warn("Version fetch failed:", error.message);
+    }
+
+    if (connectionRuns.get(accountId) !== runId) {
+      return {
+        success: false,
+        message: "Connection cancelled.",
+      };
+    }
+
+    const socket = makeWASocket({
+      ...(waVersion ? { version: waVersion } : {}),
+      auth: state,
+      browser: Browsers.macOS("Chrome"),
+      logger: pino({ level: "warn" }),
+      markOnlineOnConnect: false,
+      syncFullHistory: false,
+    });
+
+    saveSocket(accountId, socket);
+
+    socket.ev.on("creds.update", saveCreds);
+
+    // Attach Android Kunjappan to this existing WhatsApp socket
+    attachBotHandler(socket, accountId).catch((error) => {
+      console.error(`Kunjappan bot attachment failed for ${accountId}:`, error);
+    });
+
+    socket.ev.on(
+      "connection.update",
+      async ({ connection, qr, lastDisconnect }) => {
+        if (connectionRuns.get(accountId) !== runId) {
+          return;
+        }
+
+        try {
+          if (qr) {
+            const qrImage = await QRCode.toDataURL(qr, {
+              width: 280,
+              margin: 2,
+            });
+
+            if (connectionRuns.get(accountId) !== runId) {
+              return;
+            }
+
+            connectionStates.set(accountId, {
+              status: "qr",
+              qr: qrImage,
+            });
+
+            await updateAccountStatus(accountId, "qr");
+
+            console.log(`QR generated for account ${accountId}`);
+          }
+
+          if (connection === "connecting") {
+            connectionStates.set(accountId, {
+              status: "connecting",
+              qr: null,
+            });
+
+            await updateAccountStatus(accountId, "connecting");
+          }
+
+          if (connection === "open") {
+            connectionStates.set(accountId, {
+              status: "connected",
+              qr: null,
+            });
+
+            restartAttempts.delete(accountId);
+
+            await updateAccountStatus(accountId, "connected");
+
+            console.log(`WhatsApp account ${accountId} connected!`);
+          }
+
+          if (connection === "close") {
+            const error = lastDisconnect?.error;
+            const code = error?.output?.statusCode;
+
+            console.log(
+              `Account ${accountId} disconnected. Code:`,
+              code ?? "Unknown",
+            );
+
+            if (getSocket(accountId) === socket) {
+              removeSocket(accountId);
+            }
+
+            connectionStates.set(accountId, {
+              status: "disconnected",
+              qr: null,
+            });
+
+            await updateAccountStatus(accountId, "disconnected");
+
+            // 515: Baileys requires a fresh socket
+            if (code === DisconnectReason.restartRequired) {
+              const attempts = restartAttempts.get(accountId) ?? 0;
+
+              if (attempts < 2) {
+                restartAttempts.set(accountId, attempts + 1);
+
+                console.log(`Restarting account ${accountId} after 515...`);
+
+                setTimeout(() => {
+                  if (connectionRuns.get(accountId) !== runId) {
+                    return;
+                  }
+
+                  connectionRuns.delete(accountId);
+
+                  startWhatsAppAccount(accountId).catch((restartError) => {
+                    console.error("Automatic restart failed:", restartError);
+                  });
+                }, 1000);
+              } else {
+                console.error(`Account ${accountId}: restart limit reached.`);
+              }
+
+              return;
+            }
+
+            // 401: Credentials were rejected/logged out
+            if (code === DisconnectReason.loggedOut) {
+              restartAttempts.delete(accountId);
+
+              console.error(
+                `Account ${accountId} logged out. Fresh pairing required.`,
+              );
+
+              return;
+            }
+
+            console.warn(
+              `Account ${accountId} closed. No automatic retry for code ${code}.`,
+            );
+          }
+        } catch (error) {
+          console.error(`Connection update error for ${accountId}:`, error);
+        }
+      },
+    );
+
+    return {
+      success: true,
+      message: "WhatsApp connection started.",
+    };
+  } catch (error) {
+    if (connectionRuns.get(accountId) === runId) {
+      connectionStates.set(accountId, {
+        status: "disconnected",
+        qr: null,
+      });
+
+      removeSocket(accountId);
+
+      await updateAccountStatus(accountId, "disconnected");
+    }
+
+    console.error(`Account ${accountId} error:`, error);
+
+    throw error;
+  }
+}
+
+// Manually restart one account
+export async function restartWhatsAppAccount(accountId) {
+  const socket = getSocket(accountId);
+
+  connectionRuns.delete(accountId);
+  restartAttempts.delete(accountId);
+
+  if (socket) {
+    try {
+      socket.end(new Error("Manual account restart"));
+    } catch (error) {
+      console.warn("Socket close warning:", error.message);
+    }
+  }
+
+  removeSocket(accountId);
+
+  connectionStates.set(accountId, {
+    status: "disconnected",
+    qr: null,
+  });
+
+  await updateAccountStatus(accountId, "disconnected");
+
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+
+  return startWhatsAppAccount(accountId);
+}
+
+export function getWhatsAppSocket(accountId) {
+  return getSocket(accountId);
+}
