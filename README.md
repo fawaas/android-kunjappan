@@ -1,14 +1,8 @@
-<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" width="70" alt="Android Kunjappan">
+![Android Kunjappan Logo](https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png)
 
-**Your all-in-one WhatsApp Bot**
+# Android Kunjappan
 
-[![Visit Website](https://img.shields.io/badge/Visit_Website-25D366?style=for-the-badge&logo=vercel&logoColor=white)](https://android-kunjappan.vercel.app/)
-
-![Commands](https://img.shields.io/badge/Commands-156%2B-brightgreen)
-![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366)
-![Developer](https://img.shields.io/badge/Developer-Mohd%20Fawas-blue)
-
----
+### An all-in-one WhatsApp Bot
 
 [![OPEN LIVE WEBSITE](https://img.shields.io/badge/OPEN_LIVE_WEBSITE-VISIT_NOW-25D366?style=for-the-badge)](https://android-kunjappan.vercel.app/)
 
