@@ -20,7 +20,7 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 
 ## ✨ Features
 
-- **156+ Commands** – A wide collection of commands and aliases.
+- **150+ Commands** – A wide collection of commands and aliases.
 - **AI Assistance** – AI-powered features and assistance.
 - **WhatsApp Integration** – Connect your WhatsApp account through device linking.
 - **Chat Automation** – Automate useful WhatsApp interactions.
@@ -48,6 +48,7 @@ Visit the website:
 [🌐 Android Kunjappan — Live Website](https://android-kunjappan.vercel.app/)
 
 Explore the dashboard and connect WhatsApp once the backend is available.
+
 
 <div align="center">
 
