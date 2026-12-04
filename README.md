@@ -7,10 +7,7 @@
 <h1 align="center">Android Kunjappan</h1>
 
 <p align="center">
-  An all-in-one WhatsApp Bot
-</p>
-# 🤖 Android Kunjappan
-
+  
 ### An all-in-one WhatsApp Bot
 
 A feature-rich WhatsApp bot bringing together automation, AI-powered assistance, media tools, and everyday utilities in one place.
