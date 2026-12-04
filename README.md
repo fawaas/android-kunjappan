@@ -1,7 +1,7 @@
 <p align="center">
   <img src="src/assets/kunjappan-mascot.png"
        alt="Android Kunjappan Logo"
-       width="180">
+       width="200">
 </p>
 
 <h1 align="center">Android Kunjappan</h1>
