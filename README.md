@@ -1,20 +1,16 @@
-<p align="center">
-  <img src="src/assets/kunjappan-mascot.png"
-       alt="Android Kunjappan Logo"
-       width="200">
-</p>
+&#x20;\<p align="center">   \<img src="src/assets/kunjappan-mascot.png" alt="Android Kunjappan Logo" width="180"> \</p>
 
-<h1 align="center">Android Kunjappan</h1>
+\<h1 align="center">Android Kunjappan\</h1>
 
-<p align="center">
-  
-### An all-in-one WhatsApp Bot
+\<p align="center">   An all-in-one WhatsApp Bot \</p>
+
+\<p align="center">   \<a href="[https://android-kunjappan.vercel.app/](https://android-kunjappan.vercel.app/)">     🌐 Visit Live Website   \</a> \</p>
 
 A feature-rich WhatsApp bot bringing together automation, AI-powered assistance, media tools, and everyday utilities in one place.
 
 ## ✨ Features
 
-- **150+ Commands** – A wide collection of commands and aliases.
+- **156+ Commands** – A wide collection of commands and aliases.
 - **AI Assistance** – AI-powered features and assistance.
 - **Chat Automation** – Useful WhatsApp automation features.
 - **Media Tools** – Tools for media-related tasks.
@@ -39,10 +35,13 @@ Android Kunjappan is designed to make WhatsApp more useful through automation, i
 
 Creator and developer of Android Kunjappan.
 
-## 📌 Repository
+## 🔗 Links
 
-[Android Kunjappan on GitHub](https://github.com/fawaas/android-kunjappan)
+- [Live Website](https://android-kunjappan.vercel.app/)
+- [GitHub Repository](https://github.com/fawaas/android-kunjappan)
 
 ---
 
-*Android Kunjappan — Your WhatsApp, enhanced.*
+\<p align="center">
+&#x20; \<em>Android Kunjappan — Your WhatsApp, enhanced.\</em>
+\</p>
