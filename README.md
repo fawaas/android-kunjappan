@@ -1,18 +1,14 @@
-&#x20;\<div align="center">
-
-\<img src="[https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png](https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png)" alt="Android Kunjappan Logo" width="180">
+![Android Kunjappan Logo](https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png)
 
 # Android Kunjappan
 
 ### An all-in-one WhatsApp Bot
 
-\<p>   \<a href="[https://android-kunjappan.vercel.app/](https://android-kunjappan.vercel.app/)">     \<img src="[https://img.shields.io/badge/🌐\_OPEN_LIVE_WEBSITE-VISIT_NOW-25D366?style=for-the-badge](https://img.shields.io/badge/🌐_OPEN_LIVE_WEBSITE-VISIT_NOW-25D366?style=for-the-badge)" alt="Open Live Website">   \</a> \</p>
+[![OPEN LIVE WEBSITE](https://img.shields.io/badge/OPEN_LIVE_WEBSITE-VISIT_NOW-25D366?style=for-the-badge)](https://android-kunjappan.vercel.app/)
 
-
-\
-
-
-\</div>
+![Commands](https://img.shields.io/badge/Commands-156%2B-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366)
+![Developer](https://img.shields.io/badge/Developer-Mohd%20Fawas-blue)
 
 ---
 
@@ -54,25 +50,17 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 
 Visit the official website to explore Android Kunjappan.
 
-\<div align="center">
-
 [🌐 OPEN ANDROID KUNJAPPAN](https://android-kunjappan.vercel.app/)
-
-\</div>
 
 ## 🔗 Quick Links
 
-| Resource             | Link                                                            |
-| -------------------- | --------------------------------------------------------------- |
-| 🌐 Live Website      | [Visit Website](https://android-kunjappan.vercel.app/)          |
+| Resource | Link |
+|---|---|
+| 🌐 Live Website | [Visit Website](https://android-kunjappan.vercel.app/) |
 | 💻 GitHub Repository | [View Source Code](https://github.com/fawaas/android-kunjappan) |
 
 ---
 
-\<div align="center">
-
 **Android Kunjappan**
 
 *Your WhatsApp, enhanced.*
-
-\</div>
