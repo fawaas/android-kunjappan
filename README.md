@@ -1,7 +1,6 @@
  <div align="center">
 
 <img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" alt="Android Kunjappan Logo" width="250">
-
 # Android Kunjappan
 
 ### An all-in-one WhatsApp Bot
