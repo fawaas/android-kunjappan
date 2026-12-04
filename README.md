@@ -22,35 +22,32 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 
 - **156+ Commands** – A wide collection of commands and aliases.
 - **AI Assistance** – AI-powered features and assistance.
-- **Chat Automation** – Useful WhatsApp automation features.
-- **Media Tools** – Tools for media-related tasks.
-- **Everyday Utilities** – Helpful commands for daily use.
+- **WhatsApp Integration** – Connect your WhatsApp account through device linking.
+- **Chat Automation** – Automate useful WhatsApp interactions.
+- **Media Tools** – Media-related commands and utilities.
+- **Everyday Utilities** – Helpful tools for daily use.
+- **Interactive Dashboard** – Manage your bot through the web interface.
 
-## 🛠️ Built With
+## 📱 How to Connect WhatsApp
 
-- JavaScript
-- Node.js
-- Express.js
-- React
-- Vite
-- Baileys
+1. Open the [Android Kunjappan Website](https://android-kunjappan.vercel.app/).
+2. Open the bot dashboard.
+3. Select **Connect WhatsApp**.
+4. Wait for the QR code to appear.
+5. Open WhatsApp on your phone.
+6. Go to **Settings → Linked Devices → Link a Device**.
+7. Scan the QR code displayed in the dashboard.
+8. Once connected, start using the bot's available commands.
 
-## 🚀 Project
+> **Note:** WhatsApp connection requires the bot backend to be online. The website is currently deployed, but the public WhatsApp backend still needs to be hosted before QR linking and bot commands will work through the live website.
 
-Android Kunjappan is designed to make WhatsApp more useful through automation, intelligent assistance, and a collection of practical tools.
+## 🚀 Getting Started
 
-## 👨‍💻 Developer
+Visit the website:
 
-**Mohd Fawas**
+[🌐 Android Kunjappan — Live Website](https://android-kunjappan.vercel.app/)
 
-Creator and developer of Android Kunjappan.
-
-## 🔗 Links
-
-- 🌐 [Live Website](https://android-kunjappan.vercel.app/)
-- 💻 [GitHub Repository](https://github.com/fawaas/android-kunjappan)
-
----
+Explore the dashboard and connect WhatsApp once the backend is available.
 
 <div align="center">
 
