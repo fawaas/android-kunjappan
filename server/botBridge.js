@@ -65,6 +65,11 @@ export async function attachBotHandler(socket, accountId) {
           ? areJidsSameUser(jid, socket.user.id)
           : "NO SOCKET USER",
       });
+      console.log("🔍 ACCOUNT IDENTITY:", {
+        userId: socket.user?.id,
+        userLid: socket.user?.lid,
+        messageKey: message.key,
+      });
       const isSelfChat =
         message.key.fromMe &&
         socket.user?.id &&
