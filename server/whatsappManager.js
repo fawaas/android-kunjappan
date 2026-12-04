@@ -33,9 +33,13 @@ async function sendWelcomeMessage(accountId, socket) {
       throw new Error("Connected WhatsApp user ID not available");
     }
 
-    await socket.sendMessage(userJid, {
+    console.log("📨 SENDING WELCOME MESSAGE TO:", userJid);
+
+    const result = await socket.sendMessage(userJid, {
       text: welcomeMessage,
     });
+
+    console.log("✅ WELCOME SEND RESULT:", result?.key?.id);
 
     console.log(`Welcome message sent to account ${accountId}`);
   } catch (error) {
