@@ -16,7 +16,7 @@ export default function Home({ onSelectService }) {
         >
           <img
             className="ak-mascot"
-            src="/src/assets/kunjappan-mascot.png"
+            src="/mascot.png"
             alt="Android Kunjappan mascot"
           />
           <span className="ak-wordmark-name">
