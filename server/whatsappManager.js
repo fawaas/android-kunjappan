@@ -27,21 +27,23 @@ Type .menu to explore all my commands. 🚀`;
 
 async function sendWelcomeMessage(accountId, socket) {
   try {
-    const userJid = socket.user?.id;
+    const userJid = socket.user?.lid || socket.user?.id;
 
     if (!userJid) {
-      throw new Error("Connected WhatsApp user ID not available");
+      throw new Error("WhatsApp user ID unavailable");
     }
 
-    console.log("📨 SENDING WELCOME MESSAGE TO:", userJid);
+    // Remove the device identifier from the JID.
+    const targetJid = userJid.replace(/:\d+@/, "@");
 
-    const result = await socket.sendMessage(userJid, {
+    console.log("📨 WELCOME TARGET:", targetJid);
+
+    const result = await socket.sendMessage(targetJid, {
       text: welcomeMessage,
     });
 
-    console.log("✅ WELCOME SEND RESULT:", result?.key?.id);
-
-    console.log(`Welcome message sent to account ${accountId}`);
+    console.log("✅ WELCOME MESSAGE ID:", result?.key?.id);
+    console.log("✅ WELCOME MESSAGE DESTINATION:", result?.key?.remoteJid);
   } catch (error) {
     console.error(`Welcome message failed for ${accountId}:`, error);
   }
