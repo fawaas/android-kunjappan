@@ -1,6 +1,6 @@
  <div align="center">
 
-<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" alt="Android Kunjappan Logo" width="150">
+<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" alt="Android Kunjappan Logo" width="180">
 
 # Android Kunjappan
 
