@@ -50,6 +50,8 @@ Visit the website:
 Explore the dashboard and connect WhatsApp once the backend is available.
 
 
+
+
 <div align="center">
 
 *Android Kunjappan — Your WhatsApp, enhanced.*
