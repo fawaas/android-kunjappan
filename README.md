@@ -1,5 +1,4 @@
-![Android Kunjappan Logo](https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png)
-
+<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" width="90" alt="Android Kunjappan">
 # Android Kunjappan
 
 ### An all-in-one WhatsApp Bot
@@ -16,7 +15,7 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 
 ## ✨ Features
 
-- **156+ Commands** – A wide collection of commands and aliases.
+- **150+ Commands** – A wide collection of commands and aliases.
 - **AI Assistance** – AI-powered features and assistance.
 - **WhatsApp Integration** – Connect your WhatsApp account through device linking.
 - **Chat Automation** – Automate useful WhatsApp interactions.
