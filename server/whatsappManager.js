@@ -162,6 +162,7 @@ export async function startWhatsAppAccount(accountId) {
           }
 
           if (connection === "open") {
+            console.log("🎉 CONNECTION OPEN EVENT:", accountId);
             connectionStates.set(accountId, {
               status: "connected",
               qr: null,
