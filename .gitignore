@@ -48,3 +48,9 @@ cookies.txt
 # Nested WhatsApp authentication created by running from server/
 server/server/fullpp_accounts/
 server/server/fullpp_auth*/
+bot/lib/plugins/menu.backup.cjs
+
+# Local migration files
+server/migrateAuth.js
+server/migrateMemory.js
+server/fullpp_accounts/

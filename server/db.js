@@ -1,13 +1,17 @@
+import "dotenv/config";
 import pg from "pg";
 import process from "node:process";
 
 const { Pool } = pg;
 
 const pool = new Pool({
-  host: "localhost",
-  port: 5432,
-  database: "fullpp_db",
-  user: process.env.USER,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
+  max: 5,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
 });
 
 pool.on("error", (error) => {

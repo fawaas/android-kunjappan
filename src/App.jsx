@@ -14,7 +14,7 @@ import "./App.css";
 import "./Modern.css";
 import Home from "./Home";
 
-const API = "http://localhost:3001";
+const API = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
 const ratios = [
   { label: "Square", value: "1:1", w: 1, h: 1 },

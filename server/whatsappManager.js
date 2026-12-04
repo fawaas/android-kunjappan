@@ -1,22 +1,18 @@
 import makeWASocket, {
   Browsers,
   DisconnectReason,
-  useMultiFileAuthState as loadMultiFileAuthState,
   fetchLatestWaWebVersion,
 } from "@whiskeysockets/baileys";
+import { createPostgresAuthState } from "./postgresAuthState.js";
 
 import QRCode from "qrcode";
 import pino from "pino";
-import path from "node:path";
-import { mkdir } from "node:fs/promises";
 
 import pool from "./db.js";
 
 import { saveSocket, getSocket, removeSocket } from "./sessionManager.js";
 
 import { attachBotHandler } from "./botBridge.js";
-
-const authRoot = path.resolve("server", "fullpp_accounts");
 
 const connectionStates = new Map();
 const connectionRuns = new Map();
@@ -66,11 +62,7 @@ export async function startWhatsAppAccount(accountId) {
   await updateAccountStatus(accountId, "connecting");
 
   try {
-    const authPath = path.join(authRoot, accountId);
-
-    await mkdir(authPath, { recursive: true });
-
-    const { state, saveCreds } = await loadMultiFileAuthState(authPath);
+    const { state, saveCreds } = await createPostgresAuthState(accountId);
 
     let waVersion;
 

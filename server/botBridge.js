@@ -1,15 +1,9 @@
+
 import path from "node:path";
-import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 
-const botRoot = "/Users/muhammedfawass/whatsapp-bot";
-
-const requireFromBot = createRequire(path.join(botRoot, "package.json"));
-
-// Load the original bot's environment before importing its modules.
-requireFromBot("dotenv").config({
-  path: path.join(botRoot, ".env"),
-});
+const currentDir = path.dirname(fileURLToPath(import.meta.url));
+const botRoot = path.resolve(currentDir, "../bot");
 
 let handlerPromise;
 
