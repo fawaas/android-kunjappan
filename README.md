@@ -1,24 +1,45 @@
-<p align="center">
-  <img src="src/assets/kunjappan-mascot.png"
-       alt="Android Kunjappan Logo"
-       width="200">
-</p>
+ <div align="center">
 
-<h1 align="center">Android Kunjappan</h1>
+<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" alt="Android Kunjappan Logo" width="250">
 
-<p align="center">
-  
+# Android Kunjappan
+
 ### An all-in-one WhatsApp Bot
+
+[![OPEN LIVE WEBSITE](https://img.shields.io/badge/OPEN_LIVE_WEBSITE-VISIT_NOW-25D366?style=for-the-badge)](https://android-kunjappan.vercel.app/)
+
+![Commands](https://img.shields.io/badge/Commands-156%2B-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366)
+![Developer](https://img.shields.io/badge/Developer-Mohd%20Fawas-blue)
+
+</div>
+
+---
 
 A feature-rich WhatsApp bot bringing together automation, AI-powered assistance, media tools, and everyday utilities in one place.
 
 ## ✨ Features
 
-- **150+ Commands** – A wide collection of commands and aliases.
+- **156+ Commands** – A wide collection of commands and aliases.
 - **AI Assistance** – AI-powered features and assistance.
-- **Chat Automation** – Useful WhatsApp automation features.
-- **Media Tools** – Tools for media-related tasks.
-- **Everyday Utilities** – Helpful commands for daily use.
+- **WhatsApp Integration** – Connect your WhatsApp account through device linking.
+- **Chat Automation** – Automate useful WhatsApp interactions.
+- **Media Tools** – Media-related commands and utilities.
+- **Everyday Utilities** – Helpful tools for daily use.
+- **Interactive Dashboard** – Manage your bot through the web interface.
+
+## 📱 How to Connect WhatsApp
+
+1. Open the [Android Kunjappan Website](https://android-kunjappan.vercel.app/).
+2. Open the bot dashboard.
+3. Select **Connect WhatsApp**.
+4. Wait for the QR code to appear.
+5. Open WhatsApp on your phone.
+6. Go to **Settings → Linked Devices → Link a Device**.
+7. Scan the QR code displayed in the dashboard.
+8. Once connected, start using the available bot commands.
+
+> **Note:** WhatsApp connection requires the bot backend to be online. The website is deployed, but public backend hosting is still pending.
 
 ## 🛠️ Built With
 
@@ -29,20 +50,29 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 - Vite
 - Baileys
 
-## 🚀 Project
+## 🚀 Getting Started
 
-Android Kunjappan is designed to make WhatsApp more useful through automation, intelligent assistance, and a collection of practical tools.
+Visit the official website to explore Android Kunjappan.
 
-## 👨‍💻 Developer
+<div align="center">
 
-**Mohd Fawas**
+[🌐 OPEN ANDROID KUNJAPPAN](https://android-kunjappan.vercel.app/)
 
-Creator and developer of Android Kunjappan.
+</div>
 
-## 📌 Repository
+## 🔗 Quick Links
 
-[Android Kunjappan on GitHub](https://github.com/fawaas/android-kunjappan)
+| Resource | Link |
+|---|---|
+| 🌐 Live Website | [Visit Website](https://android-kunjappan.vercel.app/) |
+| 💻 GitHub Repository | [View Source Code](https://github.com/fawaas/android-kunjappan) |
 
 ---
 
-*Android Kunjappan — Your WhatsApp, enhanced.*
+<div align="center">
+
+**Android Kunjappan**
+
+*Your WhatsApp, enhanced.*
+
+</div>
