@@ -3,11 +3,10 @@ import makeWASocket, {
   DisconnectReason,
   fetchLatestWaWebVersion,
 } from "@whiskeysockets/baileys";
-import { createPostgresAuthState } from "./postgresAuthState.js";
 
+import { createPostgresAuthState } from "./postgresAuthState.js";
 import QRCode from "qrcode";
 import pino from "pino";
-
 import pool from "./db.js";
 
 import { saveSocket, getSocket, removeSocket } from "./sessionManager.js";
@@ -17,6 +16,7 @@ import { attachBotHandler } from "./botBridge.js";
 const connectionStates = new Map();
 const connectionRuns = new Map();
 const restartAttempts = new Map();
+
 const welcomeMessage = `ഹലോ! 👋
 
 Njan Android Kunjappan aanu! 🤖
@@ -27,38 +27,18 @@ Type .menu to explore all my commands. 🚀`;
 
 async function sendWelcomeMessage(accountId, socket) {
   try {
-    await pool.query(`
-      CREATE TABLE IF NOT EXISTS whatsapp_welcome_sent (
-        account_id TEXT PRIMARY KEY,
-        sent_at TIMESTAMPTZ DEFAULT NOW()
-      )
-    `);
+    const userJid = socket.user?.id;
 
-    const result = await pool.query(
-      `INSERT INTO whatsapp_welcome_sent (account_id)
-       VALUES ($1)
-       ON CONFLICT (account_id) DO NOTHING
-       RETURNING account_id`,
-      [accountId],
-    );
-
-    if (result.rowCount === 0) {
-      console.log(`Welcome message already sent to ${accountId}`);
-      return;
+    if (!userJid) {
+      throw new Error("Connected WhatsApp user ID not available");
     }
 
-    await socket.sendMessage(socket.user.id, {
+    await socket.sendMessage(userJid, {
       text: welcomeMessage,
     });
 
     console.log(`Welcome message sent to account ${accountId}`);
   } catch (error) {
-    await pool
-      .query(`DELETE FROM whatsapp_welcome_sent WHERE account_id = $1`, [
-        accountId,
-      ])
-      .catch(() => {});
-
     console.error(`Welcome message failed for ${accountId}:`, error);
   }
 }
@@ -140,7 +120,6 @@ export async function startWhatsAppAccount(accountId) {
 
     socket.ev.on("creds.update", saveCreds);
 
-    // Attach Android Kunjappan to this existing WhatsApp socket
     attachBotHandler(socket, accountId).catch((error) => {
       console.error(`Kunjappan bot attachment failed for ${accountId}:`, error);
     });
@@ -193,6 +172,7 @@ export async function startWhatsAppAccount(accountId) {
             await updateAccountStatus(accountId, "connected");
 
             console.log(`WhatsApp account ${accountId} connected!`);
+
             await sendWelcomeMessage(accountId, socket);
           }
 
