@@ -72,9 +72,10 @@ export async function attachBotHandler(socket, accountId) {
       });
       const isSelfChat =
         message.key.fromMe &&
-        socket.user?.id &&
-        areJidsSameUser(jid, socket.user.id);
-
+        ((message.key.remoteJidAlt &&
+          socket.user?.id &&
+          areJidsSameUser(message.key.remoteJidAlt, socket.user.id)) ||
+          (socket.user?.lid && areJidsSameUser(jid, socket.user.lid)));
       // Ignore other outgoing messages.
       if (message.key.fromMe && !isSelfChat) continue;
 
