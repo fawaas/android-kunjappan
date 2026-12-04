@@ -1,4 +1,6 @@
-![Android Kunjappan Logo](https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png)
+ <div align="center">
+
+<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" alt="Android Kunjappan Logo" width="90">
 
 # Android Kunjappan
 
@@ -10,13 +12,15 @@
 ![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366)
 ![Developer](https://img.shields.io/badge/Developer-Mohd%20Fawas-blue)
 
+</div>
+
 ---
 
 A feature-rich WhatsApp bot bringing together automation, AI-powered assistance, media tools, and everyday utilities in one place.
 
 ## ✨ Features
 
-- **150+ Commands** – A wide collection of commands and aliases.
+- **156+ Commands** – A wide collection of commands and aliases.
 - **AI Assistance** – AI-powered features and assistance.
 - **WhatsApp Integration** – Connect your WhatsApp account through device linking.
 - **Chat Automation** – Automate useful WhatsApp interactions.
@@ -50,7 +54,11 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 
 Visit the official website to explore Android Kunjappan.
 
+<div align="center">
+
 [🌐 OPEN ANDROID KUNJAPPAN](https://android-kunjappan.vercel.app/)
+
+</div>
 
 ## 🔗 Quick Links
 
@@ -61,6 +69,10 @@ Visit the official website to explore Android Kunjappan.
 
 ---
 
+<div align="center">
+
 **Android Kunjappan**
 
 *Your WhatsApp, enhanced.*
+
+</div>
