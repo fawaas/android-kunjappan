@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="src/assets/kunjappan-mascot.png"
+       alt="Android Kunjappan Logo"
+       width="180">
+</p>
+
+<h1 align="center">Android Kunjappan</h1>
+
+<p align="center">
+  An all-in-one WhatsApp Bot
+</p>
 # 🤖 Android Kunjappan
 
 ### An all-in-one WhatsApp Bot
