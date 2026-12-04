@@ -1,22 +1,18 @@
-&#x20;\<p align="center">   \<img src="[https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png](https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png)" alt="Android Kunjappan Logo" width="180"> \</p>
+<div align="center">
 
-\<h1 align="center">Android Kunjappan\</h1>
+<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" alt="Android Kunjappan" width="180">
 
-\<p align="center">
-&#x20; An all-in-one WhatsApp Bot
-\</p>
+# Android Kunjappan
 
-\<p align="center">
-&#x20; \<a href="[https://android-kunjappan.vercel.app/](https://android-kunjappan.vercel.app/)">
-&#x20;   🌐 \*\*Visit Live Website\*\*
-&#x20; \</a>
-\</p>
+### An all-in-one WhatsApp Bot
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Commands-156%2B-brightgreen](https://img.shields.io/badge/Commands-156%2B-brightgreen)" alt="156+ Commands">
-&#x20; \<img src="[https://img.shields.io/badge/Platform-WhatsApp-25D366](https://img.shields.io/badge/Platform-WhatsApp-25D366)" alt="WhatsApp">
-&#x20; \<img src="[https://img.shields.io/badge/Developer-Mohd%20Fawas-blue](https://img.shields.io/badge/Developer-Mohd%20Fawas-blue)" alt="Developer Mohd Fawas">
-\</p>
+[🌐 Visit Live Website](https://android-kunjappan.vercel.app/)
+
+![Commands](https://img.shields.io/badge/Commands-156%2B-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366)
+![Developer](https://img.shields.io/badge/Developer-Mohd%20Fawas-blue)
+
+</div>
 
 ---
 
@@ -56,6 +52,8 @@ Creator and developer of Android Kunjappan.
 
 ---
 
-\<p align="center">
-&#x20; \<em>Android Kunjappan — Your WhatsApp, enhanced.\</em>
-\</p>
+<div align="center">
+
+*Android Kunjappan — Your WhatsApp, enhanced.*
+
+</div>
