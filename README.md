@@ -1,18 +1,18 @@
-<div align="center">
+&#x20;\<div align="center">
 
-<img src="https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png" alt="Android Kunjappan" width="180">
+\<img src="[https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png](https://raw.githubusercontent.com/fawaas/android-kunjappan/main/public/kunjappan-mascot.png)" alt="Android Kunjappan Logo" width="180">
 
 # Android Kunjappan
 
 ### An all-in-one WhatsApp Bot
 
-[🌐 Visit Live Website](https://android-kunjappan.vercel.app/)
+\<p>   \<a href="[https://android-kunjappan.vercel.app/](https://android-kunjappan.vercel.app/)">     \<img src="[https://img.shields.io/badge/🌐\_OPEN_LIVE_WEBSITE-VISIT_NOW-25D366?style=for-the-badge](https://img.shields.io/badge/🌐_OPEN_LIVE_WEBSITE-VISIT_NOW-25D366?style=for-the-badge)" alt="Open Live Website">   \</a> \</p>
 
-![Commands](https://img.shields.io/badge/Commands-156%2B-brightgreen)
-![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366)
-![Developer](https://img.shields.io/badge/Developer-Mohd%20Fawas-blue)
 
-</div>
+\
+
+
+\</div>
 
 ---
 
@@ -20,7 +20,7 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 
 ## ✨ Features
 
-- **150+ Commands** – A wide collection of commands and aliases.
+- **156+ Commands** – A wide collection of commands and aliases.
 - **AI Assistance** – AI-powered features and assistance.
 - **WhatsApp Integration** – Connect your WhatsApp account through device linking.
 - **Chat Automation** – Automate useful WhatsApp interactions.
@@ -37,23 +37,42 @@ A feature-rich WhatsApp bot bringing together automation, AI-powered assistance,
 5. Open WhatsApp on your phone.
 6. Go to **Settings → Linked Devices → Link a Device**.
 7. Scan the QR code displayed in the dashboard.
-8. Once connected, start using the bot's available commands.
+8. Once connected, start using the available bot commands.
 
-> **Note:** WhatsApp connection requires the bot backend to be online. The website is currently deployed, but the public WhatsApp backend still needs to be hosted before QR linking and bot commands will work through the live website.
+> **Note:** WhatsApp connection requires the bot backend to be online. The website is deployed, but public backend hosting is still pending.
+
+## 🛠️ Built With
+
+- JavaScript
+- Node.js
+- Express.js
+- React
+- Vite
+- Baileys
 
 ## 🚀 Getting Started
 
-Visit the website:
+Visit the official website to explore Android Kunjappan.
 
-[🌐 Android Kunjappan — Live Website](https://android-kunjappan.vercel.app/)
+\<div align="center">
 
-Explore the dashboard and connect WhatsApp once the backend is available.
+[🌐 OPEN ANDROID KUNJAPPAN](https://android-kunjappan.vercel.app/)
 
+\</div>
 
+## 🔗 Quick Links
 
+| Resource             | Link                                                            |
+| -------------------- | --------------------------------------------------------------- |
+| 🌐 Live Website      | [Visit Website](https://android-kunjappan.vercel.app/)          |
+| 💻 GitHub Repository | [View Source Code](https://github.com/fawaas/android-kunjappan) |
 
-<div align="center">
+---
 
-*Android Kunjappan — Your WhatsApp, enhanced.*
+\<div align="center">
 
-</div>
+**Android Kunjappan**
+
+*Your WhatsApp, enhanced.*
+
+\</div>
