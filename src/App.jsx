@@ -1068,8 +1068,8 @@ export default function App() {
                   aria-hidden={item === 1}
                 >
                   <img
-                    src="/src/assets/kunjappan_mascot.png"
-                    alt=""
+                    src="/kunjappan-mascot.png"
+                    alt="Android Kunjappan mascot"
                     className="footer-mascot"
                   />
                   <span>ANDROID KUNJAPPAN WHATSAPP BOT</span>

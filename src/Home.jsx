@@ -315,8 +315,8 @@ export default function Home({ onSelectService }) {
                 aria-hidden={item === 1}
               >
                 <img
-                  src="/src/assets/kunjappan-mascot.png"
-                  alt=""
+                  src="/kunjappan-mascot.png"
+                  alt="Android Kunjappan mascot"
                   className="footer-mascot"
                 />
                 <span>ANDROID KUNJAPPAN WHATSAPP BOT</span>
