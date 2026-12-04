@@ -1068,7 +1068,7 @@ export default function App() {
                   aria-hidden={item === 1}
                 >
                   <img
-                    src="/src/assets/kunjappan-mascot.png"
+                    src="/src/assets/kunjappan_mascot.png"
                     alt=""
                     className="footer-mascot"
                   />
