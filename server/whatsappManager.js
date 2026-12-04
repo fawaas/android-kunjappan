@@ -17,33 +17,41 @@ const connectionStates = new Map();
 const connectionRuns = new Map();
 const restartAttempts = new Map();
 
-const welcomeMessage = `ഹലോ! 👋
-
-Njan Android Kunjappan aanu! 🤖
-
-Your WhatsApp has been successfully connected! ✅
-
-Type .menu to explore all my commands. 🚀`;
+const welcomeMessages = [
+  "ഹലോ! 👋",
+  "Njan Android Kunjappan aanu! 🤖",
+  "Your WhatsApp has been successfully connected! ✅",
+  "Type .menu to explore all my commands. 🚀",
+  "Enjoy using Android Kunjappan! ❤️",
+];
 
 async function sendWelcomeMessage(accountId, socket) {
   try {
     const userJid = socket.user?.lid || socket.user?.id;
 
     if (!userJid) {
-      throw new Error("WhatsApp user ID unavailable");
+      throw new Error("Connected WhatsApp user ID not available");
     }
 
-    // Remove the device identifier from the JID.
     const targetJid = userJid.replace(/:\d+@/, "@");
 
-    console.log("📨 WELCOME TARGET:", targetJid);
+    console.log(`Sending welcome messages to account ${accountId}`);
 
-    const result = await socket.sendMessage(targetJid, {
-      text: welcomeMessage,
-    });
+    for (let i = 0; i < welcomeMessages.length; i++) {
+      await socket.sendMessage(targetJid, {
+        text: welcomeMessages[i],
+      });
 
-    console.log("✅ WELCOME MESSAGE ID:", result?.key?.id);
-    console.log("✅ WELCOME MESSAGE DESTINATION:", result?.key?.remoteJid);
+      console.log(
+        `Welcome message ${i + 1}/${welcomeMessages.length} sent to ${accountId}`,
+      );
+
+      if (i < welcomeMessages.length - 1) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+      }
+    }
+
+    console.log(`All welcome messages sent to account ${accountId}`);
   } catch (error) {
     console.error(`Welcome message failed for ${accountId}:`, error);
   }
@@ -169,6 +177,7 @@ export async function startWhatsAppAccount(accountId) {
 
           if (connection === "open") {
             console.log("🎉 CONNECTION OPEN EVENT:", accountId);
+
             connectionStates.set(accountId, {
               status: "connected",
               qr: null,
